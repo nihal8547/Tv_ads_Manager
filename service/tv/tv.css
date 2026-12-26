@@ -1,0 +1,42 @@
+/* Written for old TV browsers: no variables, grid or flex gap. */
+@font-face { font-family: Onest; src: url(/tv/onest-latin.woff2) format("woff2"); font-weight: 400 800; }
+@font-face { font-family: Onest; src: url(/tv/onest-latin-ext.woff2) format("woff2"); font-weight: 400 800; unicode-range: U+100-2BA, U+1E00-1EFF, U+20A0-20AB, U+20AD-20C0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; cursor: none; }
+body { font-family: Onest, "Noto Sans Malayalam", system-ui, sans-serif; color: #fff; line-height: 1.4; }
+#stage, .layer, #ui { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.layer { object-fit: contain; opacity: 0; transition: opacity .7s; }
+.layer.on { opacity: 1; }
+video.layer { transition: none; }
+
+#ui { visibility: hidden; opacity: 0; transition: opacity .7s; }
+#ui.show { visibility: visible; opacity: 1; }
+section { display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; align-items: center; justify-content: center; }
+#ui.name { background: #0b5a49; }
+#ui.connect { background: #0b5a49; }
+#ui.connect.again { background: #6b2413; }
+#ui.offline { background: #10201a; }
+#ui.name #name, #ui.connect #connect, #ui.offline #offline { display: -webkit-flex; display: flex; }
+h1, p { margin: 0; }
+
+/* 1rem is 1% of the picture's long side; tv.js sets it. */
+#name h1 { font-size: 8.6rem; line-height: 1.1; font-weight: 800; letter-spacing: -.03em; text-align: center; padding: 0 6rem; word-wrap: break-word; max-width: 100%; }
+#connect { padding: 0 8rem; justify-content: space-between; }
+#connect h1 { font-size: 3.5rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+#code { font-size: 10.6rem; line-height: 1.15; font-weight: 800; letter-spacing: .04em; white-space: nowrap; padding: 1.4rem 0; }
+#connect p { font-size: 2.3rem; color: #d5e9e1; max-width: 49rem; }
+.again #connect p { color: #f3dcc2; }
+.scan { text-align: center; font-size: 1.9rem; flex: none; margin-left: 4rem; }
+#qr { width: 24rem; height: 24rem; background: #fff; border-radius: 1.6rem; overflow: hidden; margin-bottom: 1.4rem; }
+#qr svg { display: block; width: 100%; height: 100%; }
+#offline { flex-direction: column; align-items: flex-start; padding: 0 8rem; }
+#offline h1 { font-size: 6.4rem; line-height: 1.05; font-weight: 800; letter-spacing: -.03em; }
+#offline p { font-size: 2.6rem; color: #c4d6ce; max-width: 70rem; margin-top: 2rem; }
+#offline .again { color: #f6b42c; font-weight: 600; font-size: 2.2rem; }
+
+.tall #name h1 { padding: 0 3rem; font-size: 7rem; }
+.tall #connect { flex-direction: column; justify-content: center; text-align: center; padding: 0 4rem; }
+.tall #code { font-size: 9rem; }
+.tall .scan { margin: 5rem 0 0; }
+.tall #offline { padding: 0 4rem; }
+.tall #offline h1 { font-size: 5rem; }

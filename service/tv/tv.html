@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TV Ads</title>
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/tv/tv.css">
+</head>
+<body>
+<div id="stage">
+  <img id="a" class="layer" alt="">
+  <img id="b" class="layer" alt="">
+  <video id="v" class="layer" muted playsinline preload="auto"></video>
+</div>
+<div id="ui" class="wait">
+  <section id="name"><h1></h1></section>
+  <section id="connect">
+    <div class="words">
+      <h1></h1>
+      <div id="code"></div>
+      <p></p>
+    </div>
+    <div class="scan"><div id="qr"></div><span>Or scan with your phone</span></div>
+  </section>
+  <section id="offline">
+    <h1>No internet on this TV</h1>
+    <p>Check the Wi-Fi or network cable. Ads start by themselves when the internet is back.</p>
+    <p class="again">Trying again</p>
+  </section>
+</div>
+<script src="/tv/tv.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TV Ads</string>
+    <!-- Filled in by build.sh. Empty: the app asks for the address the first time. -->
+    <string name="address" translatable="false"></string>
+    <style name="Player" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:colorAccent">#F6B42C</item>
+    </style>
+</resources>

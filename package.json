@@ -1,0 +1,45 @@
+{
+  "name": "tv-ads-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Control the advertisement TVs of many restaurants from a phone",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run db:migrate && concurrently -k -n web,service \"next dev\" \"tsx watch --env-file-if-exists=.env service/index.ts\"",
+    "build": "next build && npm run build:service",
+    "build:service": "node scripts/build-service.mjs",
+    "start:web": "next start",
+    "start:service": "node dist/service.js",
+    "db:migrate": "tsx --env-file-if-exists=.env service/migrate.ts",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "busboy": "^1.6.0",
+    "drizzle-orm": "^0.45.4",
+    "jsqr": "^1.4.0",
+    "next": "^16.5.3",
+    "nodemailer": "^11.4.0",
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@types/busboy": "^1.5.5",
+    "@types/node": "^22.20.8",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "concurrently": "^10.1.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3"
+  }
+}

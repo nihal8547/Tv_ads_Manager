@@ -1,0 +1,28 @@
+# Builds the small Android TV app. Download it from the finished run, under "Artifacts".
+# Settings > Secrets and variables > Actions:
+#   variable APP_URL            your address, so nobody has to type it on the TV
+#   secret   ANDROID_KEYSTORE   your signing key as base64, needed only to install updates over the old app
+#   secret   ANDROID_KEYSTORE_PASSWORD
+name: Android TV app
+on:
+  push: { branches: [main], paths: ["android/**", ".github/workflows/android.yml"] }
+  workflow_dispatch:
+permissions: { contents: read }
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+          KEY: ${{ secrets.ANDROID_KEYSTORE }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KEY" ]; then echo "$KEY" | base64 -d > "$RUNNER_TEMP/key.jks"; export KEYSTORE="$RUNNER_TEMP/key.jks"; fi
+          export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$JAVA_HOME_17_X64/bin:$PATH"
+          android/build.sh
+      - uses: actions/upload-artifact@v7
+        with: { name: tv-ads-android, path: android/build/tv-ads.apk, if-no-files-found: error }

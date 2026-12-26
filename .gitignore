@@ -1,0 +1,40 @@
+# libraries and builds
+node_modules/
+.next/
+dist/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# secrets: only the example is shared
+.env
+.env.*
+!.env.example
+
+# uploads, databases and backups
+data/
+backups/
+*.dump
+*.sql.gz
+
+# logs and test output
+*.log
+coverage/
+test-results/
+playwright-report/
+
+# Android app builds
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# editors and systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

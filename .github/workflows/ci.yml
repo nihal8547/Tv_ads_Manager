@@ -1,0 +1,46 @@
+name: Check
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: "check-${{ github.ref }}", cancel-in-progress: true }
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: { POSTGRES_USER: tvads, POSTGRES_PASSWORD: tvads, POSTGRES_DB: tvads_test }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U tvads -d tvads_test" --health-interval 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+        env: { TEST_DATABASE_URL: "postgres://tvads:tvads@localhost:5432/tvads_test" }
+
+  docker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SITE_ADDRESS: ":80"
+      APP_URL: http://localhost
+      POSTGRES_PASSWORD: only-for-this-check
+      SUPER_ADMIN_EMAIL: owner@example.com
+      SUPER_ADMIN_PASSWORD: only-for-this-check
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose up -d --build
+      - name: The app, the TV page and the tools inside answer
+        run: |
+          for path in login tv manifest.webmanifest; do curl -fsS --retry 20 --retry-delay 2 --retry-all-errors -o /dev/null "http://localhost/$path" && echo "/$path works"; done
+          docker compose exec -T service sh -c 'ffmpeg -version | head -1; dpkg-query -W libheif1 libde265-0'
+      - if: failure()
+        run: docker compose ps -a; docker compose logs --tail 80

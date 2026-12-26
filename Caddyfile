@@ -1,0 +1,15 @@
+{$SITE_ADDRESS} {
+	# TVs, files, uploads and live updates go straight to the Node service.
+	@service path /tv /tv/* /media/* /api/upload /api/live /api/live/*
+	handle @service {
+		reverse_proxy service:4000 {
+			flush_interval -1
+		}
+	}
+
+	# Everything else is the phone app.
+	handle {
+		encode zstd gzip
+		reverse_proxy web:3000
+	}
+}
