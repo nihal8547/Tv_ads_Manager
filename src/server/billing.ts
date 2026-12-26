@@ -5,7 +5,7 @@ import { covers, today, type Billing } from '@/shared/billing';
 import { Problem, whole } from './problem';
 import type { User } from './session';
 
-const amountOf = (value: unknown, words: string) => {
+export const amountOf = (value: unknown, words: string) => {
   const n = typeof value === 'string' && value.trim() ? Number(value.trim().replace(/,/g, '')) : NaN;
   if (!Number.isFinite(n) || n < 0 || n > 9_999_999) throw new Problem(words);
   return Math.round(n * 100) / 100;
@@ -23,7 +23,7 @@ export async function readBilling(tenantId: number): Promise<Billing> {
 export async function setPrice(tenantId: number, input: { price: unknown; currency: unknown }) {
   const price = typeof input.price === 'string' && !input.price.trim() ? null : amountOf(input.price, 'Enter the price as a number.');
   const currency = String(input.currency ?? '').trim().toUpperCase();
-  if (!/^[A-Z]{3}$/.test(currency)) throw new Problem('Enter the currency as 3 letters, like SAR, QAR or INR.');
+  if (!/^[A-Z]{3}$/.test(currency)) throw new Problem('Enter the currency as 3 letters, like QAR.');
   const done = await db().update(tenants).set({ price, currency }).where(eq(tenants.id, tenantId)).returning({ id: tenants.id });
   if (!done.length) throw new Problem('This restaurant does not exist.');
 }

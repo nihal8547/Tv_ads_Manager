@@ -12,8 +12,8 @@ export const tenants = pgTable('tenants', {
   status: text('status').$type<'active' | 'suspended'>().notNull().default('active'),
   screenLimit: integer('screen_limit').notNull().default(5),
   /** For one month. Null until a price is agreed. */
-  price: numeric('price', { precision: 12, scale: 2, mode: 'number' }),
-  currency: text('currency').notNull().default('SAR'),
+  price: numeric('price', { precision: 12, scale: 2, mode: 'number' }).default(99),
+  currency: text('currency').notNull().default('QAR'),
   paidUntil: date('paid_until'),
   createdAt: when('created_at').notNull().defaultNow(),
 });

@@ -2,23 +2,24 @@ import { asc, eq, sql } from 'drizzle-orm';
 import { db, notifyTenant, pool, schemaName } from '@/db';
 import { createTenantSchema } from '@/db/migrate';
 import { tenants } from '@/db/schema';
-import type { Billing } from '@/shared/billing';
+import { CURRENCY, type Billing } from '@/shared/billing';
 import { addMember } from './accounts';
-import { billingColumns } from './billing';
+import { amountOf, billingColumns } from './billing';
 import { emailOf, Problem, text, whole } from './problem';
 
 /** A new restaurant: its row, its own schema with its own tables, and its first admin. */
-export async function createTenant(input: { name: unknown; adminName: unknown; adminEmail: unknown; screenLimit: unknown }) {
+export async function createTenant(input: { name: unknown; adminName: unknown; adminEmail: unknown; screenLimit: unknown; price: unknown }) {
   const name = text(input.name, 80, 'Enter the restaurant name.');
   const adminName = text(input.adminName, 80, 'Enter the admin name.');
   const adminEmail = emailOf(input.adminEmail);
   const limit = whole(input.screenLimit, 1, 200);
+  const price = amountOf(input.price, 'Enter the monthly price as a number.');
   const client = await pool().connect();
   let id: number;
   try {
     await client.query('BEGIN');
     // The schema is named after the id, which only exists after the row does.
-    ({ rows: [{ id }] } = await client.query(`INSERT INTO public.tenants (name, schema_name, screen_limit) VALUES ($1, 'new_' || gen_random_uuid(), $2) RETURNING id`, [name, limit]));
+    ({ rows: [{ id }] } = await client.query(`INSERT INTO public.tenants (name, schema_name, screen_limit, price, currency) VALUES ($1, 'new_' || gen_random_uuid(), $2, $3, $4) RETURNING id`, [name, limit, price, CURRENCY]));
     await client.query('UPDATE public.tenants SET schema_name = $1 WHERE id = $2', [schemaName(id), id]);
     await createTenantSchema(client, schemaName(id));
     await client.query('COMMIT');

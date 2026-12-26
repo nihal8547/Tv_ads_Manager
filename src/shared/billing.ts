@@ -1,6 +1,11 @@
 /** One price for one month of the whole restaurant. Null until it is agreed. */
 export type Billing = { price: number | null; currency: string; paidUntil: string | null };
 
+/** What a new restaurant pays unless the Super Admin sets another price. */
+export const BASIC_PRICE = 99;
+export const CURRENCY = 'QAR';
+export const TIME_ZONE = 'Asia/Qatar';
+
 export const money = (amount: number, currency: string) =>
   `${currency} ${amount.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(amount) ? 0 : 2, maximumFractionDigits: 2 })}`;
 
@@ -25,4 +30,5 @@ export function payState(b: Billing, today: string): PayState {
   if (!b.paidUntil || b.paidUntil < today) return 'due';
   return b.paidUntil < shift(today, 7) ? 'soon' : 'paid';
 }
-export const today = () => new Date().toISOString().slice(0, 10);
+/** The date in Qatar, where payments fall due. */
+export const today = (now = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);

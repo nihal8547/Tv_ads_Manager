@@ -62,7 +62,7 @@ export async function changePassword(input: { old: string; next: string }) {
 }
 
 /* ---- Super Admin ---- */
-export async function createTenant(input: { name: string; adminName: string; adminEmail: string; screenLimit: number }) {
+export async function createTenant(input: { name: string; adminName: string; adminEmail: string; screenLimit: number; price: string }) {
   return attempt(async () => {
     const user = await requireSuper();
     const made = await tenants.createTenant(input);

@@ -73,8 +73,8 @@ after(async () => {
 });
 
 test('restaurants, logins and password links', { skip }, async () => {
-  const one = await s.tenants.createTenant({ name: 'Al Noor', adminName: 'Noor', adminEmail: 'Noor@Example.com', screenLimit: 3 });
-  const two = await s.tenants.createTenant({ name: 'Malabar', adminName: 'Mala', adminEmail: 'mala@example.com', screenLimit: 2 });
+  const one = await s.tenants.createTenant({ name: 'Al Noor', adminName: 'Noor', adminEmail: 'Noor@Example.com', screenLimit: 3, price: '99' });
+  const two = await s.tenants.createTenant({ name: 'Malabar', adminName: 'Mala', adminEmail: 'mala@example.com', screenLimit: 2, price: '120.50' });
   [a, b] = [one.id, two.id];
   const link = 'link' in one.login ? one.login.link! : '';
   assert.match(link, /^http.*\/set-password\//);
@@ -216,6 +216,7 @@ test('a lost TV asks to reconnect by name; a suspended restaurant stops', { skip
 test('prices and payments', { skip }, async () => {
   const billing = await import('../src/server/billing');
   const boss = { id: 1, email: '', name: '', isSuperAdmin: true };
+  assert.deepEqual(await billing.readBilling(a), { price: 99, currency: 'QAR', paidUntil: null });
   await billing.setPrice(a, { price: '150', currency: 'qar' });
   await assert.rejects(billing.setPrice(a, { price: 'abc', currency: 'QAR' }), /as a number/);
   const pay = (last: number) => billing.addPayment(boss, a, { amount: '150', months: 1, paidOn: '2026-01-10', note: 'Cash', last });
@@ -228,6 +229,6 @@ test('prices and payments', { skip }, async () => {
   await assert.rejects(billing.removePayment(a, first.id), /newest/);
   await billing.removePayment(a, (await billing.listPayments(a))[0].id);
   assert.equal((await billing.readBilling(a)).paidUntil, '2026-02-09');
-  assert.equal((await billing.readBilling(b)).price, null);
+  assert.equal((await billing.readBilling(b)).price, 120.5);
   assert.deepEqual(await billing.listPayments(b), []);
 });

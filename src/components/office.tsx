@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { createTenant, openTenant, resetMember, updateTenant } from '@/app/actions';
-import { dayWords, money, payState } from '@/shared/billing';
+import { BASIC_PRICE, CURRENCY, dayWords, money, payState } from '@/shared/billing';
 import type { TenantRow } from '@/server/tenants';
 import { ErrorLine, LinkNote, Segment, Sheet, Stepper, useAct } from './act';
 import { PayChip } from './pay-chip';
@@ -66,13 +66,14 @@ export function AddTenant() {
       e.preventDefault();
       const f = new FormData(e.currentTarget);
       const v = (k: string) => String(f.get(k) ?? '');
-      const done = await run(() => createTenant({ name: v('name'), adminName: v('adminName'), adminEmail: v('adminEmail'), screenLimit: limit }));
+      const done = await run(() => createTenant({ name: v('name'), adminName: v('adminName'), adminEmail: v('adminEmail'), price: v('price'), screenLimit: limit }));
       if (done) setMade(done.data);
     }}>
       <div className="field"><label htmlFor="name">Restaurant name</label><input className="input" id="name" name="name" maxLength={80} required /></div>
       <div className="field"><label htmlFor="adminName">Admin name</label><input className="input" id="adminName" name="adminName" maxLength={80} placeholder="Who manages this restaurant" required /></div>
       <div className="field"><label htmlFor="adminEmail">Admin email</label><input className="input" id="adminEmail" name="adminEmail" type="email" autoCapitalize="none" placeholder="name@restaurant.com" required /></div>
       <div className="field"><span className="label">Screen limit</span><Stepper value={limit} min={1} max={200} unit={['screen', 'screens']} onChange={setLimit} /></div>
+      <div className="field"><label htmlFor="price">Price for one month ({CURRENCY})</label><input className="input" id="price" name="price" inputMode="decimal" defaultValue={BASIC_PRICE} required /></div>
       <p className="note">The admin gets a link to set their password. Their data is stored apart from every other tenant.</p>
       <div className="end"><ErrorLine>{error}</ErrorLine><button className="btn main" disabled={busy}>Create tenant</button></div>
     </form>

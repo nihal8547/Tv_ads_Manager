@@ -91,6 +91,13 @@ export const publicMigrations: Migration[] = [
       CREATE INDEX payments_by_tenant ON public.payments (tenant_id, id DESC);
     `,
   },
+  {
+    name: '0003_basic_price',
+    sql: `
+      ALTER TABLE public.tenants ALTER COLUMN currency SET DEFAULT 'QAR', ALTER COLUMN price SET DEFAULT 99;
+      UPDATE public.tenants SET price = 99, currency = 'QAR' WHERE price IS NULL;
+    `,
+  },
 ];
 
 export const tenantMigrations: Migration[] = [
