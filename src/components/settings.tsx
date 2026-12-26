@@ -85,7 +85,7 @@ export function SpareScreens({ tenant, showName, allowRepeat }: { tenant: number
       <h2 style={{ margin: '4px 4px 0' }}>When there are fewer ads than screens</h2>
       <div className="card lines">
         <div className="between" style={{ padding: '12px 8px 12px 16px' }}>
-          <div className="grow"><div className="name">Show restaurant name</div><div className="note">{name ? 'On: a screen without an ad shows your restaurant name.' : 'Off: a screen without an ad stays black.'}</div></div>
+          <div className="grow"><div className="name">Show restaurant name</div><div className="note">{name ? 'On: a screen without an ad shows the logo and your restaurant name.' : 'Off: a screen without an ad shows only the logo.'}</div></div>
           <Switch label="Show restaurant name" checked={name} onChange={async (v) => { setName(v); if (!(await run(() => updateSettings(tenant, { showName: v })))) setName(!v); }} />
         </div>
         <div className="between" style={{ padding: '12px 8px 12px 16px' }}>

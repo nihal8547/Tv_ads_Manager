@@ -20,6 +20,12 @@ button:disabled { cursor: default; opacity: .55; }
 img { display: block; }
 [hidden] { display: none !important; }
 
+/* the company logo */
+.logo { display: inline-flex; flex: none; background: #071a3d; border-radius: 10px; padding: 8px 10px; }
+.brand .logo, .office .side .logo { padding: 0; }
+.brand .logo { margin-bottom: 28px; }
+.office .side .logo { align-self: flex-start; margin: 0 0 20px 14px; }
+
 /* page frame */
 .phone { min-height: 100dvh; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; }
 .head { display: flex; align-items: center; gap: 4px; padding: calc(16px + env(safe-area-inset-top)) 12px 12px 20px; }
@@ -102,6 +108,8 @@ img { display: block; }
 .frame img { position: absolute; max-width: none; user-select: none; -webkit-user-drag: none; }
 .frame .back { inset: -6%; width: 112%; height: 112%; object-fit: cover; filter: blur(8px) brightness(.7); }
 .frame .name-card { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--green); color: #fff; font-weight: 750; font-size: 13px; line-height: 1.15; padding: 6px; overflow-wrap: anywhere; }
+.frame.idle .name-card { background: #071a3d; }
+.frame.idle img { position: static; width: 70%; height: auto; }
 .frame.quiet .name-card { background: #dfe7e3; color: var(--mute); font-weight: 600; }
 .tv { border: 3px solid var(--ink); border-radius: 7px; overflow: hidden; background: #000; flex: none; }
 .tv .frame { height: 100%; }
@@ -138,11 +146,11 @@ dialog .pad { padding: 22px 20px 20px; gap: 14px; }
 dialog h2 { font-size: 20px; }
 
 /* login */
-.brand { background: var(--green); color: #fff; padding: calc(44px + env(safe-area-inset-top)) 24px 28px; }
+.brand { background: #071a3d; color: #fff; padding: calc(44px + env(safe-area-inset-top)) 24px 28px; }
 .brand h1 { font-size: 34px; line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; }
-.brand p { margin-top: 8px; color: #d5e9e1; }
+.brand p { margin-top: 8px; color: #cfd9ec; }
 .brand .art { display: flex; gap: 10px; align-items: flex-end; margin-bottom: 26px; }
-.brand .art div { border: 4px solid #04261e; border-radius: 8px; overflow: hidden; }
+.brand .art div { border: 4px solid #020b1d; border-radius: 8px; overflow: hidden; }
 .brand .art svg { display: block; width: 100%; height: auto; }
 .auth { flex: 1; padding: 28px 24px 24px; display: flex; flex-direction: column; gap: 18px; }
 .auth .foot { margin-top: auto; text-align: center; }
@@ -162,13 +170,14 @@ tbody tr:last-child > * { border-bottom: 0; }
 td a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 @media (min-width: 900px) {
   .office { flex-direction: row; }
-  .office .side { display: flex; flex-direction: column; gap: 6px; width: 250px; flex: none; background: var(--green); padding: 28px 16px; position: sticky; top: 0; height: 100dvh; }
+  .office .side { display: flex; flex-direction: column; gap: 6px; width: 250px; flex: none; background: #071a3d; padding: 28px 16px; position: sticky; top: 0; height: 100dvh; }
   .office .side strong { color: #fff; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; padding: 0 14px 20px; }
-  .office .side a, .office .side button { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 12px; text-decoration: none; font-weight: 600; color: #cfe3db; background: none; border: 0; text-align: left; }
-  .office .side a[aria-current] { background: #17705d; color: #fff; }
+  .office .side a, .office .side button { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 12px; text-decoration: none; font-weight: 600; color: #cfd9ec; background: none; border: 0; text-align: left; }
+  .office .side a[aria-current] { background: #1d3a70; color: #fff; }
   .office .side form { margin-top: auto; }
   .office .side form button { width: 100%; }
   .office .nav { display: none; }
+  .office .head > .logo { display: none; }
   .office main { margin: 0; max-width: 640px; padding: 20px 24px; }
   .office main.full { max-width: 1160px; }
   .office .full h1 { font-size: 32px; }

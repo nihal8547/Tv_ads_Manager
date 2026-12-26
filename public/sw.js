@@ -1,6 +1,6 @@
 /* The phone app: opens without internet and says so, instead of a browser error. The app
  * always shows live data, so pages are never saved. TVs have their own worker at /tv/sw.js. */
-const CACHE = 'phone-1';
+const CACHE = 'phone-2';
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(['/offline.html', '/icons/icon-192.png'])).then(() => self.skipWaiting()));
 });

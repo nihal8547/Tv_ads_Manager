@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   icons: { icon: '/icons/icon-192.png', apple: '/icons/apple-touch-icon.png' },
   robots: { index: false },
 };
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#0B5A49' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#071A3D' };
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (

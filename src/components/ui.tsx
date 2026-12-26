@@ -28,6 +28,11 @@ export const Icon = ({ name, size = 22 }: { name: IconName; size?: number }) => 
   </svg>
 );
 
+/** The company logo is white, so it always sits on dark blue. */
+export const Logo = ({ width = 76 }: { width?: number }) => (
+  <span className="logo"><img src="/brand/webbea-white.png" width={width} height={Math.round((width * 122) / 445)} alt="Webbea Software Design" /></span>
+);
+
 export const Head = ({ title, sub, back, children }: { title: string; sub?: string; back?: string; children?: ReactNode }) => (
   <header className={back ? 'head has-back' : 'head'}>
     {back && <Link className="icon-btn" href={back} aria-label="Back"><Icon name="back" /></Link>}
@@ -36,6 +41,7 @@ export const Head = ({ title, sub, back, children }: { title: string; sub?: stri
       {sub && <div className="sub">{sub}</div>}
     </div>
     {children}
+    {!back && <Logo />}
   </header>
 );
 

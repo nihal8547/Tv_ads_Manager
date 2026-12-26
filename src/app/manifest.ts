@@ -3,7 +3,7 @@ import type { MetadataRoute } from 'next';
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: '/', name: 'TV Ads Manager', short_name: 'TV Ads', description: 'Run your restaurant screens from your phone.',
-    start_url: '/', scope: '/', display: 'standalone', background_color: '#EAF0EC', theme_color: '#0B5A49',
+    start_url: '/', scope: '/', display: 'standalone', background_color: '#EAF0EC', theme_color: '#071A3D',
     icons: [
       { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
       { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },

@@ -104,7 +104,7 @@ export function ScreenDetail({ tenant, screen, ads }: { tenant: number; screen: 
   const title = (id: number | null | undefined) => ads.find((a) => a.id === id)?.title;
   const close = () => setSheet('');
   const wide = screen.orientation === 'landscape';
-  const quiet = !screen.connected ? 'No TV connected' : !live?.online ? 'TV is off' : live.showName ? 'Your restaurant name' : 'Black screen';
+  const quiet = !screen.connected ? 'No TV connected' : 'TV is off';
   const connect = `/r/${tenant}/screens/${screen.id}/connect`;
   return (
     <>
@@ -112,9 +112,9 @@ export function ScreenDetail({ tenant, screen, ads }: { tenant: number; screen: 
       <div className="body" style={{ gap: 14 }}>
         {!screen.connected && <Link className="btn main" href={connect}><Icon name="qr" />Connect a TV</Link>}
         <div style={{ display: 'flex', justifyContent: 'center' }}>
-          <TvPicture ad={live?.online ? ads.find((a) => a.id === live.now) : undefined} orientation={screen.orientation} height={wide ? 200 : 300} quiet={quiet} large />
+          <TvPicture ad={live?.online ? ads.find((a) => a.id === live.now) : undefined} orientation={screen.orientation} height={wide ? 200 : 300} quiet={quiet} idle={live?.online} large />
         </div>
-        {live?.online && <div className="between" style={{ fontSize: 15 }}><span className="name">Now: {title(live.now) ?? (live.showName ? 'Restaurant name' : 'Black screen')}</span>{title(live.next) && <span className="note">Next: {title(live.next)}</span>}</div>}
+        {live?.online && <div className="between" style={{ fontSize: 15 }}><span className="name">Now: {title(live.now) ?? 'Logo'}</span>{title(live.next) && <span className="note">Next: {title(live.next)}</span>}</div>}
         <ErrorLine>{error}</ErrorLine>
         <Segment label="Screen shape" value={screen.orientation} options={SHAPES} onChange={(orientation) => run(() => updateScreen(tenant, screen.id, { orientation }))} />
         {!wide && (
@@ -171,7 +171,7 @@ export function ScreenList({ tenant, screens, ads }: { tenant: number; screens: 
     return (
       <Link key={s.id} className="card item" style={{ padding: '12px 14px' }} href={`/r/${tenant}/screens/${s.id}`}>
         <span style={{ width: 118, height: 72, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}>
-          <TvPicture ad={now?.online ? ads.find((a) => a.id === now.now) : undefined} orientation={s.orientation} height={s.orientation === 'landscape' ? 66 : 72} quiet="" />
+          <TvPicture ad={now?.online ? ads.find((a) => a.id === now.now) : undefined} orientation={s.orientation} height={s.orientation === 'landscape' ? 66 : 72} quiet="" idle={now?.online} />
         </span>
         <span className="grow">
           <span className="name big">{s.name}</span><br />

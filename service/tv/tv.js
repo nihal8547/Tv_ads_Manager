@@ -44,10 +44,9 @@
   }
   function showName() {
     if (shownUi === 'name') return;
-    var hidden = plan && plan.showName === false; // turned off in Settings: a black screen
-    $('name').firstElementChild.textContent = plan && !hidden ? plan.restaurant : '';
+    var hidden = plan && plan.showName === false; // turned off in Settings: only the logo
+    $('name').querySelector('h1').textContent = plan && !hidden ? plan.restaurant : '';
     showUi('name', plan ? plan.screen.turn : 0);
-    if (hidden) ui.className += ' blank';
   }
   function showConnect(s) {
     stopAds();

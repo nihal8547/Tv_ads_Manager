@@ -12,30 +12,33 @@ video.layer { transition: none; }
 #ui { visibility: hidden; opacity: 0; transition: opacity .7s; }
 #ui.show { visibility: visible; opacity: 1; }
 section { display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; align-items: center; justify-content: center; }
-#ui.name { background: #0b5a49; }
-#ui.name.blank { background: #000; }
-#ui.connect { background: #0b5a49; }
-#ui.connect.again { background: #6b2413; }
-#ui.offline { background: #10201a; }
+#ui.name, #ui.connect, #ui.offline { background: #071a3d; }
 #ui.name #name, #ui.connect #connect, #ui.offline #offline { display: -webkit-flex; display: flex; }
 h1, p { margin: 0; }
 
 /* 1rem is 1% of the picture's long side; tv.js sets it. */
-#name h1 { font-size: 8.6rem; line-height: 1.1; font-weight: 800; letter-spacing: -.03em; text-align: center; padding: 0 6rem; word-wrap: break-word; max-width: 100%; }
-#connect { padding: 0 8rem; justify-content: space-between; }
+/* The company logo, the same for every restaurant. */
+.logo { position: absolute; left: 8rem; top: 5rem; width: 20rem; }
+#name { flex-direction: column; }
+#name .logo { position: static; width: 36rem; }
+#name h1:empty { display: none; }
+#name h1 { margin-top: 6rem; font-size: 5.6rem; line-height: 1.1; font-weight: 800; letter-spacing: -.03em; text-align: center; padding: 0 6rem; word-wrap: break-word; max-width: 100%; }
+#connect { padding: 9rem 8rem 0; justify-content: space-between; }
 #connect h1 { font-size: 3.5rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
 #code { font-size: 10.6rem; line-height: 1.15; font-weight: 800; letter-spacing: .04em; white-space: nowrap; padding: 1.4rem 0; }
-#connect p { font-size: 2.3rem; color: #d5e9e1; max-width: 49rem; }
-.again #connect p { color: #f3dcc2; }
+#connect p { font-size: 2.2rem; color: #cfd9ec; max-width: 49rem; }
 .scan { text-align: center; font-size: 1.9rem; flex: none; margin-left: 4rem; }
 #qr { width: 24rem; height: 24rem; background: #fff; border-radius: 1.6rem; overflow: hidden; margin-bottom: 1.4rem; }
 #qr svg { display: block; width: 100%; height: 100%; }
 #offline { flex-direction: column; align-items: flex-start; padding: 0 8rem; }
 #offline h1 { font-size: 6.4rem; line-height: 1.05; font-weight: 800; letter-spacing: -.03em; }
-#offline p { font-size: 2.6rem; color: #c4d6ce; max-width: 70rem; margin-top: 2rem; }
+#offline p { font-size: 2.6rem; color: #cfd9ec; max-width: 70rem; margin-top: 2rem; }
 #offline .again { color: #f6b42c; font-weight: 600; font-size: 2.2rem; }
 
-.tall #name h1 { padding: 0 3rem; font-size: 7rem; }
+.tall .logo { left: 4rem; top: 6rem; width: 26rem; }
+.tall #connect .logo { left: 50%; margin-left: -13rem; }
+.tall #name .logo { width: 48rem; }
+.tall #name h1 { padding: 0 3rem; }
 .tall #connect { flex-direction: column; justify-content: center; text-align: center; padding: 0 4rem; }
 .tall #code { font-size: 9rem; }
 .tall .scan { margin: 5rem 0 0; }

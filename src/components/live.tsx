@@ -67,10 +67,11 @@ export function LiveProvider({ tenant, children }: { tenant: number; children: R
   return <Live value={value}>{children}</Live>;
 }
 
-export function TvPicture({ ad, orientation, height, quiet, large }: { ad?: Pictured & { title: string }; orientation: Orientation; height: number; quiet: string; large?: boolean }) {
+export function TvPicture({ ad, orientation, height, quiet, idle, large }: { ad?: Pictured & { title: string }; orientation: Orientation; height: number; quiet: string; idle?: boolean; large?: boolean }) {
   return (
     <div className="tv" style={{ height, aspectRatio: orientation === 'landscape' ? '16 / 9' : '9 / 16' }}>
       {ad ? <AdPicture ad={ad} orientation={orientation} alt={ad.title} large={large} />
+        : idle ? <div className="frame idle" style={{ height: '100%' }}><div className="name-card"><img src="/brand/webbea-white.png" alt="Webbea logo" /></div></div>
         : <div className="frame quiet" style={{ height: '100%' }}><div className="name-card">{quiet}</div></div>}
     </div>
   );

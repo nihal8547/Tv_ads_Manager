@@ -16,7 +16,7 @@ type TenantState = {
   id: number;
   name: string;
   active: boolean;
-  /** Whether a screen without an ad shows the restaurant's name, or stays black. */
+  /** Whether a screen without an ad shows the restaurant's name under the company logo. */
   showName: boolean;
   screens: Screen[];
   files: Map<string, File>;

@@ -1,6 +1,6 @@
 /* Keeps the TV page and its ads on the TV, so a restart without internet still plays. */
-var PAGE = 'tv-page-1', MEDIA = 'tv-media-1';
-var FILES = ['/tv', '/tv/tv.css', '/tv/tv.js', '/tv/onest-latin.woff2'];
+var PAGE = 'tv-page-2', MEDIA = 'tv-media-1';
+var FILES = ['/tv', '/tv/tv.css', '/tv/tv.js', '/tv/onest-latin.woff2', '/brand/webbea-white.png'];
 
 self.addEventListener('install', function (event) {
   event.waitUntil(caches.open(PAGE).then(function (cache) { return cache.addAll(FILES); }).then(function () { return self.skipWaiting(); }));

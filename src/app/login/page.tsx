@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { LoginForm } from '@/components/auth-forms';
+import { Logo } from '@/components/ui';
 import { currentUser } from '@/server/auth';
 
 export const metadata: Metadata = { title: 'Sign in' };
@@ -19,7 +20,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
   const { next } = await searchParams;
   return (
     <main className="phone">
-      <div className="brand"><Art /><h1>TV Ads Manager</h1><p>Run your restaurant screens from your phone.</p></div>
+      <div className="brand"><Logo width={150} /><Art /><h1>TV Ads Manager</h1><p>Run your restaurant screens from your phone.</p></div>
       <LoginForm next={next} />
     </main>
   );
