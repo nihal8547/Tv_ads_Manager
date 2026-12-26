@@ -63,7 +63,7 @@ Home models of Samsung and LG do not allow this. Use a TV box on those, or open 
 
 ### Full screen
 
-The Android TV app is always full screen, with no address bar. A browser cannot hide its own address bar: press OK on the remote once after opening the page and it goes full screen until the browser is closed or the TV is turned off. On a computer used as a TV, start Chrome with `--kiosk https://your-domain/tv` and it is always full.
+In the TV's browser, open the address, connect the TV, then press OK on the remote. The address bar goes away and stays away, through ads, reconnecting and lost internet, until the browser is closed or the TV is turned off. After that, open the page and press OK again: browsers do not let a page hide the bar by itself. A note at the bottom of the screen asks for OK until it is pressed. The Android TV app is always full screen. On a computer used as a TV, start Chrome with `--kiosk https://your-domain/tv` and it is always full.
 
 ## Work on the code
 

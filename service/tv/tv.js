@@ -66,7 +66,7 @@
   /* ---- full screen ---- */
   /* A browser only hides its address bar after someone presses a button, never by itself.
    * So any button on the remote does it. The Android app and an installed page start full. */
-  var page = document.documentElement, hint = $('hint'), started = Date.now();
+  var page = document.documentElement, hint = $('hint'), refused = false;
   var goFull = page.requestFullscreen || page.webkitRequestFullscreen || page.webkitRequestFullScreen;
   function inFull() { return !!(document.fullscreenElement || document.webkitFullscreenElement || document.webkitCurrentFullScreenElement); }
   function isFull() {
@@ -77,14 +77,13 @@
     if (!goFull || isFull()) return;
     try {
       var p = goFull.call(page, { navigationUI: 'hide' });
-      if (p && p.catch) p.catch(function () { /* this browser does not allow it */ });
-    } catch (e) { /* nor this one */ }
+      if (p && p.catch) p.catch(function () { refused = true; }); // this browser does not allow it
+    } catch (e) { refused = true; }
     setTimeout(showHint, 500);
   }
-  /* Stays while the TV waits for its code, but only for the first seconds over ads. */
+  /* Stays until someone presses OK, unless this browser refuses full screen. */
   function showHint() {
-    var wanted = goFull && !isFull() && (shownUi.indexOf('connect') === 0 || Date.now() - started < 12000);
-    hint.className = wanted ? 'show' : '';
+    hint.className = goFull && !refused && !isFull() ? 'show' : '';
   }
   window.addEventListener('keydown', pressed);
   window.addEventListener('click', pressed);
