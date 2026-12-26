@@ -26,3 +26,29 @@ jobs:
           android/build.sh
       - uses: actions/upload-artifact@v7
         with: { name: tv-ads-android, path: android/build/tv-ads.apk, if-no-files-found: error }
+
+  # Opens the app on an Android TV emulator, restarts it, and keeps pictures of both.
+  try:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      APP_URL: http://10.0.2.2:8080
+      SITE_ADDRESS: ":80"
+      HTTP_PORT: 8080
+      HTTPS_PORT: 8443
+      POSTGRES_PASSWORD: only-for-this-check
+      SUPER_ADMIN_EMAIL: owner@example.com
+      SUPER_ADMIN_PASSWORD: only-for-this-check
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose up -d --build --quiet-pull
+      - name: Let the emulator use the processor directly
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$JAVA_HOME_17_X64/bin:$PATH"
+          android/build.sh && android/try.sh
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: { name: emulator-pictures, path: android/build/try, if-no-files-found: ignore }

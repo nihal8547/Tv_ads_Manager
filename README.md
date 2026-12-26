@@ -61,6 +61,10 @@ A web page cannot start itself on a TV. For that there is a small Android TV app
 
 Home models of Samsung and LG do not allow this. Use a TV box on those, or open the page from a bookmark in the TV's browser; it goes straight to the ads.
 
+### Full screen
+
+The Android TV app is always full screen, with no address bar. A browser cannot hide its own address bar: press OK on the remote once after opening the page and it goes full screen until the browser is closed or the TV is turned off. On a computer used as a TV, start Chrome with `--kiosk https://your-domain/tv` and it is always full.
+
 ## Work on the code
 
 Needs Node 22, PostgreSQL 15 or later, `ffmpeg`, and `heif-convert` (package `libheif-examples`) for HEIC photos.

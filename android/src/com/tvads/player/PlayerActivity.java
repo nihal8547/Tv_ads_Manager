@@ -70,6 +70,7 @@ public class PlayerActivity extends Activity {
         settings.setUseWideViewPort(true);
         settings.setLoadWithOverviewMode(true);
         settings.setAllowFileAccess(false);
+        settings.setUserAgentString(settings.getUserAgentString() + " TvAdsApp/1");
         CookieManager.getInstance().setAcceptCookie(true);
         web.setWebViewClient(new WebViewClient() {
             private boolean failed;
@@ -156,6 +157,7 @@ public class PlayerActivity extends Activity {
             .show();
     }
 
+    /** Hides the TV's own bars, also after a dialog or another app was on top. */
     @Override
     public void onWindowFocusChanged(boolean focused) {
         super.onWindowFocusChanged(focused);

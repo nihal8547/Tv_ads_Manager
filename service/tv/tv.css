@@ -41,3 +41,8 @@ h1, p { margin: 0; }
 .tall .scan { margin: 5rem 0 0; }
 .tall #offline { padding: 0 4rem; }
 .tall #offline h1 { font-size: 5rem; }
+
+/* Only in a browser that still shows its address bar. */
+#hint { position: absolute; left: 50%; bottom: 3%; -webkit-transform: translateX(-50%); transform: translateX(-50%); display: none; padding: .8rem 2.2rem; border-radius: 9rem; background: rgba(0, 0, 0, .75); font-size: 1.9rem; white-space: nowrap; }
+#hint.show { display: block; }
+#hint b { color: #f6b42c; }

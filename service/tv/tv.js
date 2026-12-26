@@ -64,6 +64,33 @@
     if (shownUi === 'name') { shownUi = ''; showName(); } else if (shownUi) showUi(shownUi, shownUi === 'offline' || shownUi === 'connect' ? 0 : load('tv-turn'));
   });
 
+  /* ---- full screen ---- */
+  /* A browser only hides its address bar after someone presses a button, never by itself.
+   * So any button on the remote does it. The Android app and an installed page start full. */
+  var page = document.documentElement, hint = $('hint'), started = Date.now();
+  var goFull = page.requestFullscreen || page.webkitRequestFullscreen || page.webkitRequestFullScreen;
+  function inFull() { return !!(document.fullscreenElement || document.webkitFullscreenElement || document.webkitCurrentFullScreenElement); }
+  function isFull() {
+    return inFull() || /TvAdsApp/.test(navigator.userAgent) || window.innerHeight >= screen.height - 2
+      || (window.matchMedia && matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches);
+  }
+  function pressed() {
+    if (!goFull || isFull()) return;
+    try {
+      var p = goFull.call(page, { navigationUI: 'hide' });
+      if (p && p.catch) p.catch(function () { /* this browser does not allow it */ });
+    } catch (e) { /* nor this one */ }
+    setTimeout(showHint, 500);
+  }
+  /* Stays while the TV waits for its code, but only for the first seconds over ads. */
+  function showHint() {
+    var wanted = goFull && !isFull() && (shownUi.indexOf('connect') === 0 || Date.now() - started < 12000);
+    hint.className = wanted ? 'show' : '';
+  }
+  window.addEventListener('keydown', pressed);
+  window.addEventListener('click', pressed);
+  setInterval(showHint, 1000);
+
   /* ---- playing ---- */
   var playing = null; // the plan entry on the screen
   var playingUrl = '';
@@ -205,8 +232,10 @@
   function got(s, sent) {
     if (!online) broken = {};
     online = true;
-    if (version && s.version !== version) { location.reload(); return; }
-    version = s.version;
+    if (version && s.version !== version && !inFull()) { location.reload(); return; }
+    // Loading again would bring the address bar back, so a full screen browser takes the
+    // new page the next time the TV is turned on.
+    if (!version) version = s.version;
     var took = Date.now() - sent;
     var clock = s.now + took / 2 - Date.now();
     if (Math.abs(clock - ahead) > 400) { ahead = clock; save('tv-clock', ahead); }

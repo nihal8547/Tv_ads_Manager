@@ -16,7 +16,7 @@ import { enqueue, tidy } from './worker';
 
 const TV_DIR = path.resolve(process.env.TV_DIR || './service/tv');
 const TYPES: Record<string, string> = {
-  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2',
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json',
   '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp4': 'video/mp4',
 };
 
@@ -65,7 +65,7 @@ async function handle(req: Req, res: Res) {
   if (get && (at === '/tv' || at === '/tv/')) return sendFile(req, res, path.join(TV_DIR, 'tv.html'), 'no-cache');
   if (get && at === '/tv/state') return tvState(req, res);
   if (get && at === '/tv/events') return tvEvents(req, res);
-  const asset = /^\/tv\/([a-z0-9-]+\.(?:js|css|woff2))$/.exec(at);
+  const asset = /^\/tv\/([a-z0-9-]+\.(?:js|css|woff2|webmanifest))$/.exec(at);
   if (get && asset) {
     return sendFile(req, res, path.join(TV_DIR, asset[1]), asset[1].endsWith('.woff2') ? 'public, max-age=31536000, immutable' : 'no-cache',
       asset[1] === 'sw.js' ? { 'Service-Worker-Allowed': '/tv' } : {});
@@ -156,7 +156,7 @@ const every = (ms: number, work: () => unknown) => setInterval(async () => {
 
 await fs.mkdir(MEDIA_DIR, { recursive: true });
 const page = createHash('sha256');
-for (const name of ['tv.html', 'tv.css', 'tv.js', 'sw.js']) page.update(await fs.readFile(path.join(TV_DIR, name)));
+for (const name of ['tv.html', 'tv.css', 'tv.js', 'sw.js', 'tv.webmanifest']) page.update(await fs.readFile(path.join(TV_DIR, name)));
 setVersion(page.digest('hex').slice(0, 12));
 void listen();
 every(5000, sweep);
