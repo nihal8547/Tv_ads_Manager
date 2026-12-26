@@ -31,7 +31,9 @@ jobs:
     timeout-minutes: 20
     env:
       SITE_ADDRESS: ":80"
-      APP_URL: http://localhost
+      APP_URL: http://localhost:8080
+      HTTP_PORT: 8080 # port 80 is taken on the check machine
+      HTTPS_PORT: 8443
       POSTGRES_PASSWORD: only-for-this-check
       SUPER_ADMIN_EMAIL: owner@example.com
       SUPER_ADMIN_PASSWORD: only-for-this-check
@@ -40,7 +42,7 @@ jobs:
       - run: docker compose up -d --build
       - name: The app, the TV page and the tools inside answer
         run: |
-          for path in login tv manifest.webmanifest; do curl -fsS --retry 20 --retry-delay 2 --retry-all-errors -o /dev/null "http://localhost/$path" && echo "/$path works"; done
+          for path in login tv manifest.webmanifest; do curl -fsS --retry 20 --retry-delay 2 --retry-all-errors -o /dev/null "http://localhost:8080/$path" && echo "/$path works"; done
           docker compose exec -T service sh -c 'ffmpeg -version | head -1; dpkg-query -W libheif1 libde265-0'
       - if: failure()
         run: docker compose ps -a; docker compose logs --tail 80
