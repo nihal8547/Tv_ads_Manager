@@ -180,6 +180,9 @@ test('edits reach the TV, and another restaurant sees none of it', { skip, timeo
   const old = (await tv(tokens[0])).files[ad.id].url;
   await s.ads.saveAd(a, ad.id, { title: 'Red', duration: 20, allScreens: true, screens: [], enabled: true, layouts: { ...ad.layouts, landscape: { ...ad.layouts.landscape, zoom: 2 } } });
   await until(async () => (await tv(tokens[0])).files[ad.id].url !== old, 'new file');
+  assert.equal((await tv(tokens[0])).showName, true);
+  await s.ads.updateSettings(a, { showName: false });
+  await until(async () => (await tv(tokens[0])).showName === false, 'name turned off');
   const screens = await s.screens.listScreens(a);
   await s.ads.setAdOnScreen(a, ad.id, screens[0].id, false);
   await until(async () => !(await tv(tokens[0])).files[ad.id], 'ad gone from one TV');

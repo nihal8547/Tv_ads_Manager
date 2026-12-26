@@ -30,13 +30,14 @@ export const listAds = (tenantId: number): Promise<Ad[]> =>
   });
 
 export const readSettings = (tenantId: number) =>
-  withTenant(tenantId, async (tx) => (await tx.select({ playMode: settings.playMode, allowRepeat: settings.allowRepeat }).from(settings))[0]);
+  withTenant(tenantId, async (tx) => (await tx.select({ playMode: settings.playMode, allowRepeat: settings.allowRepeat, showName: settings.showName }).from(settings))[0]);
 
-export const updateSettings = (tenantId: number, change: { playMode?: PlayMode; allowRepeat?: boolean }) =>
+export const updateSettings = (tenantId: number, change: { playMode?: PlayMode; allowRepeat?: boolean; showName?: boolean }) =>
   withTenant(tenantId, async (tx) => {
     await tx.update(settings).set({
       ...(change.playMode ? { playMode: change.playMode === 'order' ? 'order' : 'shuffle' } : {}),
       ...(change.allowRepeat !== undefined ? { allowRepeat: Boolean(change.allowRepeat) } : {}),
+      ...(change.showName !== undefined ? { showName: Boolean(change.showName) } : {}),
     });
     await notifyTenant(tenantId, tx);
   });

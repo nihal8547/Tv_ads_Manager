@@ -63,6 +63,7 @@ export const settings = pgTable('settings', {
   onlyRow: boolean('only_row').primaryKey().default(true),
   playMode: text('play_mode').$type<'shuffle' | 'order'>().notNull().default('shuffle'),
   allowRepeat: boolean('allow_repeat').notNull().default(false),
+  showName: boolean('show_name').notNull().default(true),
 });
 export type Orientation = 'landscape' | 'portrait';
 export const screens = pgTable('screens', {

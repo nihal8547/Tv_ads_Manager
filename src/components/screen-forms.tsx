@@ -104,7 +104,7 @@ export function ScreenDetail({ tenant, screen, ads }: { tenant: number; screen: 
   const title = (id: number | null | undefined) => ads.find((a) => a.id === id)?.title;
   const close = () => setSheet('');
   const wide = screen.orientation === 'landscape';
-  const quiet = !screen.connected ? 'No TV connected' : !live?.online ? 'TV is off' : 'Your restaurant name';
+  const quiet = !screen.connected ? 'No TV connected' : !live?.online ? 'TV is off' : live.showName ? 'Your restaurant name' : 'Black screen';
   const connect = `/r/${tenant}/screens/${screen.id}/connect`;
   return (
     <>
@@ -114,7 +114,7 @@ export function ScreenDetail({ tenant, screen, ads }: { tenant: number; screen: 
         <div style={{ display: 'flex', justifyContent: 'center' }}>
           <TvPicture ad={live?.online ? ads.find((a) => a.id === live.now) : undefined} orientation={screen.orientation} height={wide ? 200 : 300} quiet={quiet} large />
         </div>
-        {live?.online && <div className="between" style={{ fontSize: 15 }}><span className="name">Now: {title(live.now) ?? 'Restaurant name'}</span>{title(live.next) && <span className="note">Next: {title(live.next)}</span>}</div>}
+        {live?.online && <div className="between" style={{ fontSize: 15 }}><span className="name">Now: {title(live.now) ?? (live.showName ? 'Restaurant name' : 'Black screen')}</span>{title(live.next) && <span className="note">Next: {title(live.next)}</span>}</div>}
         <ErrorLine>{error}</ErrorLine>
         <Segment label="Screen shape" value={screen.orientation} options={SHAPES} onChange={(orientation) => run(() => updateScreen(tenant, screen.id, { orientation }))} />
         {!wide && (

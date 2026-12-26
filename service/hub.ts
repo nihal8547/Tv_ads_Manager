@@ -16,6 +16,8 @@ type TenantState = {
   id: number;
   name: string;
   active: boolean;
+  /** Whether a screen without an ad shows the restaurant's name, or stays black. */
+  showName: boolean;
   screens: Screen[];
   files: Map<string, File>;
   schedule: Schedule;
@@ -76,7 +78,7 @@ async function read(id: number): Promise<Omit<TenantState, 'schedule' | 'inPlay'
     files.set(`${ad.id}:${f.variant}`, { id: ad.id, variant: f.variant as Variant, url: path.posix.join('/media', `t${id}`, ad.folder, f.file), kind: f.file.endsWith('.mp4') ? 'video' : 'image', seconds: ad.duration });
   }
   return {
-    id, name: tenant.name, active: tenant.status === 'active', screens: list, files,
+    id, name: tenant.name, active: tenant.status === 'active', showName: data.settings.showName, screens: list, files,
     plan: (all, old) => {
       const now = Date.now();
       const inPlay = all.filter((s) => s.connected && now - seenAt(id, s.id) < KEEP_PLACE);
@@ -169,7 +171,7 @@ export async function tvPlan(tenant: number, screen: number) {
     const f = state.files.get(`${e[2]}:${s.variant}`)!;
     files[e[2]] = { url: f.url, kind: f.kind, seconds: f.seconds };
   }
-  return { screen: { name: s.name, orientation: s.orientation, turn: s.turn }, restaurant: state.name, from: state.schedule.from, until: state.schedule.until, entries, files };
+  return { screen: { name: s.name, orientation: s.orientation, turn: s.turn }, restaurant: state.name, showName: state.showName, from: state.schedule.from, until: state.schedule.until, entries, files };
 }
 
 /** What the phone shows as "on the screens now". */
@@ -179,7 +181,7 @@ export async function livePlan(tenant: number) {
   return {
     now: Date.now(), from: state.schedule.from, until: state.schedule.until,
     screens: state.screens.map((s) => ({
-      id: s.id, name: s.name, orientation: s.orientation, connected: s.connected, online: s.connected && isOnline(tenant, s.id),
+      id: s.id, name: s.name, orientation: s.orientation, connected: s.connected, online: s.connected && isOnline(tenant, s.id), showName: state.showName,
       entries: state.active && s.connected ? state.schedule.screens[s.id] ?? [] : [],
     })),
   };

@@ -75,14 +75,23 @@ export function Team({ tenant, me, members }: { tenant: number; me: number; memb
   );
 }
 
-export function RepeatSwitch({ tenant, value }: { tenant: number; value: boolean }) {
-  const [on, setOn] = useState(value);
+/** What a screen does when there is no ad left for it. */
+export function SpareScreens({ tenant, showName, allowRepeat }: { tenant: number; showName: boolean; allowRepeat: boolean }) {
+  const [name, setName] = useState(showName);
+  const [repeat, setRepeat] = useState(allowRepeat);
   const { error, run } = useAct();
   return (
     <>
-      <div className="card between" style={{ padding: '12px 8px 12px 16px' }}>
-        <div className="grow"><div className="name">Repeat ads when there are too few</div><div className="note">{on ? 'On: two screens may show the same ad at the same time.' : 'Off: spare screens show your restaurant name.'}</div></div>
-        <Switch label="Repeat ads when there are too few" checked={on} onChange={async (v) => { setOn(v); if (!(await run(() => updateSettings(tenant, { allowRepeat: v })))) setOn(!v); }} />
+      <h2 style={{ margin: '4px 4px 0' }}>When there are fewer ads than screens</h2>
+      <div className="card lines">
+        <div className="between" style={{ padding: '12px 8px 12px 16px' }}>
+          <div className="grow"><div className="name">Show restaurant name</div><div className="note">{name ? 'On: a screen without an ad shows your restaurant name.' : 'Off: a screen without an ad stays black.'}</div></div>
+          <Switch label="Show restaurant name" checked={name} onChange={async (v) => { setName(v); if (!(await run(() => updateSettings(tenant, { showName: v })))) setName(!v); }} />
+        </div>
+        <div className="between" style={{ padding: '12px 8px 12px 16px' }}>
+          <div className="grow"><div className="name">Repeat ads</div><div className="note">{repeat ? 'On: two screens may show the same ad at the same time.' : 'Off: the same ad is never on two screens at the same time.'}</div></div>
+          <Switch label="Repeat ads" checked={repeat} onChange={async (v) => { setRepeat(v); if (!(await run(() => updateSettings(tenant, { allowRepeat: v })))) setRepeat(!v); }} />
+        </div>
       </div>
       <ErrorLine>{error}</ErrorLine>
     </>

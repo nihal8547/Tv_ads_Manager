@@ -59,7 +59,7 @@ export function AdsHome({ tenant, ads, screens, mode }: { tenant: number; ads: A
         <section className="tvs" aria-label="On the screens now">
           {connected.map((s) => (
             <figure key={s.id}>
-              <TvPicture ad={s.online ? ads.find((a) => a.id === s.now) : undefined} orientation={s.orientation} height={s.orientation === 'landscape' ? 67 : 90} quiet={s.online ? 'Your name' : 'TV is off'} />
+              <TvPicture ad={s.online ? ads.find((a) => a.id === s.now) : undefined} orientation={s.orientation} height={s.orientation === 'landscape' ? 67 : 90} quiet={!s.online ? 'TV is off' : s.showName ? 'Your name' : 'Black'} />
               <figcaption>{s.name}</figcaption>
             </figure>
           ))}
@@ -72,7 +72,7 @@ export function AdsHome({ tenant, ads, screens, mode }: { tenant: number; ads: A
         }} />
       )}
       <ErrorLine>{error}</ErrorLine>
-      {connected.length > usable && usable > 0 && <p className="note">You have more screens than ads that are on. Spare screens show your restaurant name.</p>}
+      {connected.length > usable && usable > 0 && <p className="note">You have more screens than ads that are on. Spare screens {connected[0].showName ? 'show your restaurant name' : 'stay black'}.</p>}
       {list.map((ad, i) => (
         <div key={ad.id} ref={(el) => { if (el) rows.current.set(ad.id, el); else rows.current.delete(ad.id); }} className={held === ad.id ? 'card ad-row held' : 'card ad-row'}>
           <button type="button" className="grip" aria-label={`Move ${ad.title}. Place ${i + 1} of ${list.length}. Use the arrow keys.`}

@@ -132,4 +132,8 @@ export const tenantMigrations: Migration[] = [
       );
     `,
   },
+  {
+    name: '0002_show_name',
+    sql: `ALTER TABLE settings ADD COLUMN show_name boolean NOT NULL DEFAULT true;`,
+  },
 ];

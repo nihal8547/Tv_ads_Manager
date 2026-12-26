@@ -44,8 +44,10 @@
   }
   function showName() {
     if (shownUi === 'name') return;
-    $('name').firstElementChild.textContent = plan ? plan.restaurant : '';
+    var hidden = plan && plan.showName === false; // turned off in Settings: a black screen
+    $('name').firstElementChild.textContent = plan && !hidden ? plan.restaurant : '';
     showUi('name', plan ? plan.screen.turn : 0);
+    if (hidden) ui.className += ' blank';
   }
   function showConnect(s) {
     stopAds();
@@ -59,7 +61,7 @@
     showUi('connect' + (s.was ? ' again' : ''), s.was ? load('tv-turn') : 0);
   }
   window.addEventListener('resize', function () {
-    if (shownUi) showUi(shownUi, shownUi === 'offline' || (shownUi === 'connect') ? 0 : shownUi === 'name' && plan ? plan.screen.turn : load('tv-turn'));
+    if (shownUi === 'name') { shownUi = ''; showName(); } else if (shownUi) showUi(shownUi, shownUi === 'offline' || shownUi === 'connect' ? 0 : load('tv-turn'));
   });
 
   /* ---- playing ---- */
@@ -212,8 +214,8 @@
     var was = state;
     state = s;
     if (s.status === 'play') {
-      var same = plan && plan.screen.turn === s.screen.turn && plan.restaurant === s.restaurant;
-      plan = { screen: s.screen, restaurant: s.restaurant, from: s.from, until: s.until, entries: s.entries, files: s.files };
+      var same = plan && plan.screen.turn === s.screen.turn && plan.restaurant === s.restaurant && plan.showName === s.showName;
+      plan = { screen: s.screen, restaurant: s.restaurant, showName: s.showName, from: s.from, until: s.until, entries: s.entries, files: s.files };
       save('tv-plan', plan);
       save('tv-turn', s.screen.turn);
       // Start afresh after a connect or offline page, or when the words on the screen changed.

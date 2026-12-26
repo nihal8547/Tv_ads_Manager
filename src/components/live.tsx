@@ -6,7 +6,7 @@ import type { Orientation } from '@/db/schema';
 import { entryAt, type Entry } from '@/shared/schedule';
 import { AdPicture, type Pictured } from './ad-picture';
 
-type LiveScreen = { id: number; name: string; orientation: Orientation; connected: boolean; online: boolean; entries: Entry[] };
+type LiveScreen = { id: number; name: string; orientation: Orientation; connected: boolean; online: boolean; showName: boolean; entries: Entry[] };
 type Plan = { now: number; from: number; until: number; screens: LiveScreen[] };
 export type OnScreen = LiveScreen & { now: number | null; next: number | null };
 const Live = createContext<OnScreen[] | null>(null);

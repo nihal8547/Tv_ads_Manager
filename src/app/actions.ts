@@ -112,9 +112,9 @@ export async function resetMember(tenantId: number, userId: number) {
     return made;
   });
 }
-export async function updateSettings(tenantId: number, change: { playMode?: 'shuffle' | 'order'; allowRepeat?: boolean }) {
+export async function updateSettings(tenantId: number, change: { playMode?: 'shuffle' | 'order'; allowRepeat?: boolean; showName?: boolean }) {
   return attempt(async () => {
-    const { tenant } = await requireTenant(tenantId, change.allowRepeat === undefined ? undefined : 'admin');
+    const { tenant } = await requireTenant(tenantId, change.allowRepeat === undefined && change.showName === undefined ? undefined : 'admin');
     await ads.updateSettings(tenant.id, change);
   });
 }
