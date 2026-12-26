@@ -5,6 +5,8 @@ import { redirect } from 'next/navigation';
 import { unstable_rethrow } from 'next/navigation';
 import * as accounts from '@/server/accounts';
 import * as ads from '@/server/ads';
+import * as billing from '@/server/billing';
+import { money } from '@/shared/billing';
 import { address, endSession, requireSuper, requireTenant, requireUser, sessionToken, startSession } from '@/server/auth';
 import { Problem } from '@/server/problem';
 import * as screens from '@/server/screens';
@@ -75,6 +77,27 @@ export async function updateTenant(id: number, change: { name?: string; status?:
     await tenants.updateTenant(Number(id), { name: change.name, screenLimit: change.screenLimit, status });
     await accounts.record(user, Number(id), status ? (status === 'suspended' ? 'Suspended the restaurant' : 'Turned the restaurant on again')
       : change.screenLimit !== undefined ? `Changed the screen limit to ${Number(change.screenLimit)}` : 'Renamed the restaurant');
+  });
+}
+export async function setPrice(id: number, input: { price: string; currency: string }) {
+  return attempt(async () => {
+    const user = await requireSuper();
+    await billing.setPrice(Number(id), input);
+    await accounts.record(user, Number(id), 'Changed the monthly price');
+  });
+}
+export async function addPayment(id: number, input: { amount: string; months: number; paidOn: string; note: string; last: number }) {
+  return attempt(async () => {
+    const user = await requireSuper();
+    const made = await billing.addPayment(user, Number(id), input);
+    await accounts.record(user, Number(id), `Recorded a payment of ${money(made.amount, made.currency)}, paid until ${made.to}`);
+  });
+}
+export async function removePayment(id: number, payment: number) {
+  return attempt(async () => {
+    const user = await requireSuper();
+    await billing.removePayment(Number(id), Number(payment));
+    await accounts.record(user, Number(id), 'Removed a payment');
   });
 }
 export async function openTenant(id: number) {

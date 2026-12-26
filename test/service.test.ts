@@ -212,3 +212,22 @@ test('a lost TV asks to reconnect by name; a suspended restaurant stops', { skip
   assert.equal(gone.status, 'connect');
   assert.equal(gone.was, null);
 });
+
+test('prices and payments', { skip }, async () => {
+  const billing = await import('../src/server/billing');
+  const boss = { id: 1, email: '', name: '', isSuperAdmin: true };
+  await billing.setPrice(a, { price: '150', currency: 'qar' });
+  await assert.rejects(billing.setPrice(a, { price: 'abc', currency: 'QAR' }), /as a number/);
+  const pay = (last: number) => billing.addPayment(boss, a, { amount: '150', months: 1, paidOn: '2026-01-10', note: 'Cash', last });
+  await pay(0);
+  await assert.rejects(pay(0), /just recorded/);
+  const [first] = await billing.listPayments(a);
+  assert.deepEqual([first.amount, first.currency, first.from, first.to], [150, 'QAR', '2026-01-10', '2026-02-09']);
+  await pay(first.id);
+  assert.equal((await billing.readBilling(a)).paidUntil, '2026-03-09');
+  await assert.rejects(billing.removePayment(a, first.id), /newest/);
+  await billing.removePayment(a, (await billing.listPayments(a))[0].id);
+  assert.equal((await billing.readBilling(a)).paidUntil, '2026-02-09');
+  assert.equal((await billing.readBilling(b)).price, null);
+  assert.deepEqual(await billing.listPayments(b), []);
+});

@@ -68,6 +68,29 @@ export const publicMigrations: Migration[] = [
       CREATE INDEX login_attempts_by_key ON public.login_attempts (key, at);
     `,
   },
+  {
+    name: '0002_monthly_price',
+    sql: `
+      ALTER TABLE public.tenants
+        ADD COLUMN price numeric(12,2) CHECK (price >= 0),
+        ADD COLUMN currency text NOT NULL DEFAULT 'SAR' CHECK (currency ~ '^[A-Z]{3}$'),
+        ADD COLUMN paid_until date;
+      CREATE TABLE public.payments (
+        id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+        tenant_id integer NOT NULL REFERENCES public.tenants(id),
+        amount numeric(12,2) NOT NULL CHECK (amount >= 0),
+        currency text NOT NULL,
+        paid_on date NOT NULL,
+        covers_from date NOT NULL,
+        covers_to date NOT NULL,
+        paid_until_before date,
+        note text NOT NULL DEFAULT '',
+        recorded_by integer REFERENCES public.users(id) ON DELETE SET NULL,
+        created_at timestamptz NOT NULL DEFAULT now()
+      );
+      CREATE INDEX payments_by_tenant ON public.payments (tenant_id, id DESC);
+    `,
+  },
 ];
 
 export const tenantMigrations: Migration[] = [

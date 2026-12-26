@@ -2,7 +2,9 @@ import { asc, eq, sql } from 'drizzle-orm';
 import { db, notifyTenant, pool, schemaName } from '@/db';
 import { createTenantSchema } from '@/db/migrate';
 import { tenants } from '@/db/schema';
+import type { Billing } from '@/shared/billing';
 import { addMember } from './accounts';
+import { billingColumns } from './billing';
 import { emailOf, Problem, text, whole } from './problem';
 
 /** A new restaurant: its row, its own schema with its own tables, and its first admin. */
@@ -31,11 +33,11 @@ export async function createTenant(input: { name: unknown; adminName: unknown; a
   return { id, login };
 }
 
-export type TenantRow = { id: number; name: string; status: 'active' | 'suspended'; screenLimit: number; connected: number; ads: number; admin: string | null };
+export type TenantRow = Billing & { id: number; name: string; status: 'active' | 'suspended'; screenLimit: number; connected: number; ads: number; admin: string | null };
 
 export async function allTenants(): Promise<TenantRow[]> {
   const list = await db().select({
-    id: tenants.id, name: tenants.name, status: tenants.status, screenLimit: tenants.screenLimit,
+    id: tenants.id, name: tenants.name, status: tenants.status, screenLimit: tenants.screenLimit, ...billingColumns,
     connected: sql<number>`(SELECT count(*)::int FROM public.tv_devices d WHERE d.tenant_id = tenants.id)`,
     admin: sql<string | null>`(SELECT u.email FROM public.memberships m JOIN public.users u ON u.id = m.user_id WHERE m.tenant_id = tenants.id AND m.role = 'admin' ORDER BY u.id LIMIT 1)`,
   }).from(tenants).orderBy(asc(tenants.name));

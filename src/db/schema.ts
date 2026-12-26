@@ -1,4 +1,4 @@
-import { bigint, boolean, integer, pgTable, primaryKey, real, smallint, text, timestamp } from 'drizzle-orm/pg-core';
+import { bigint, boolean, date, integer, numeric, pgTable, primaryKey, real, smallint, text, timestamp } from 'drizzle-orm/pg-core';
 
 const when = (name: string) => timestamp(name, { withTimezone: true });
 
@@ -11,6 +11,23 @@ export const tenants = pgTable('tenants', {
   schemaName: text('schema_name').notNull(),
   status: text('status').$type<'active' | 'suspended'>().notNull().default('active'),
   screenLimit: integer('screen_limit').notNull().default(5),
+  /** For one month. Null until a price is agreed. */
+  price: numeric('price', { precision: 12, scale: 2, mode: 'number' }),
+  currency: text('currency').notNull().default('SAR'),
+  paidUntil: date('paid_until'),
+  createdAt: when('created_at').notNull().defaultNow(),
+});
+export const payments = pgTable('payments', {
+  id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
+  tenantId: integer('tenant_id').notNull(),
+  amount: numeric('amount', { precision: 12, scale: 2, mode: 'number' }).notNull(),
+  currency: text('currency').notNull(),
+  paidOn: date('paid_on').notNull(),
+  coversFrom: date('covers_from').notNull(),
+  coversTo: date('covers_to').notNull(),
+  paidUntilBefore: date('paid_until_before'),
+  note: text('note').notNull().default(''),
+  recordedBy: integer('recorded_by'),
   createdAt: when('created_at').notNull().defaultNow(),
 });
 export const users = pgTable('users', {

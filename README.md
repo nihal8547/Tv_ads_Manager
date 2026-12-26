@@ -7,6 +7,7 @@ Show picture and video ads on the TVs of many restaurants, and run all of it fro
 - **Never the same ad twice:** the server plans every screen of a restaurant together, so one ad is never on two of its screens at the same moment. (An admin can allow repeats in Settings when there are too few ads.)
 - **TVs that keep going:** a TV remembers its screen after a restart, keeps its ads on the device, and plays on when the internet is gone. It asks to reconnect only when its connection was removed.
 - **Many restaurants:** a Super Admin adds restaurants and screen limits. Each restaurant has its own PostgreSQL schema.
+- **Monthly price:** the Super Admin sets a price for each restaurant, marks it as paid when the money comes in, and sees who still has to pay. Nothing is charged online, and ads never stop by themselves.
 
 Malayalam setup guide: [docs/setup-ml.md](docs/setup-ml.md)
 

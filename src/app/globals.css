@@ -84,6 +84,7 @@ img { display: block; }
 .fact > :last-child { font-weight: 600; text-align: right; overflow-wrap: anywhere; min-width: 0; }
 .chip { display: inline-flex; align-items: center; font-size: 13px; font-weight: 600; background: var(--green-soft); color: var(--green); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
 .chip.bad { background: var(--red-soft); color: #ad3212; }
+.chip.soon { background: #fdeecb; color: #7a4d00; }
 .chip.off { background: #e3e8e5; color: var(--mute); }
 .item { display: flex; align-items: center; gap: 12px; padding: 14px 10px 14px 16px; color: var(--ink); text-decoration: none; }
 .item:hover { color: var(--ink); }
@@ -152,7 +153,9 @@ dialog h2 { font-size: 20px; }
 .office main { flex: 1; display: flex; flex-direction: column; max-width: 560px; width: 100%; margin: 0 auto; }
 .office .table { display: none; }
 table { border-collapse: separate; border-spacing: 0; width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: clip; }
-th, td { text-align: left; padding: 14px 20px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+th, td { text-align: left; padding: 14px; border-bottom: 1px solid var(--line); overflow-wrap: break-word; }
+th:first-child, td:first-child { padding-left: 20px; }
+thead th, td .note { white-space: nowrap; }
 thead th { background: #f4f7f5; font-size: 14px; font-weight: 600; color: var(--mute); }
 tbody th { font-weight: 600; }
 tbody tr:last-child > * { border-bottom: 0; }
@@ -169,7 +172,7 @@ td a { display: inline-flex; align-items: center; min-height: 44px; font-weight:
   .office main { margin: 0; max-width: 640px; padding: 20px 24px; }
   .office main.full { max-width: 1160px; }
   .office .full h1 { font-size: 32px; }
-  .office .full .table { display: block; }
+  .office .full .table { display: block; overflow-x: auto; }
   .office .full .cards { display: none; }
   .office .full .end { margin-top: 0; flex-direction: row; order: -1; }
 }
